@@ -15,6 +15,9 @@ const kermenaMasa = document.getElementById("masa");
 const kermenaGarums = document.getElementById("garums");
 const outputText = document.getElementById("output");
 const button = document.getElementById("button");
+const historyText = document.getElementById("Vesture");
+const newHistory = document.createElement("li");
+const newContent = document.createTextNode(indeksaCalc);
 
 button.addEventListener("click", indeksaCalc);
 
@@ -26,14 +29,19 @@ function indeksaCalc() {
 
   if (rezultats < 18.5) {
     outputText.innerHTML =
-      "Jūsu masa ir: " + rezultats + " (Nepietiekama kermena masa)";
+      "Jūsu masa ir: " + rezultats.toFixed(1) + " (Nepietiekama kermena masa)";
   } else if (rezultats > 18.5 && rezultats < 25) {
     outputText.innerHTML =
-      "Jusu masa ir: " + rezultats + " (Normala kermena masa)";
+      "Jusu masa ir: " + rezultats.toFixed(1) + " (Normala kermena masa)";
   } else if (rezultats >= 25 && rezultats < 30) {
     outputText.innerHTML =
-      "Jusu masa ir: " + rezultats + " (Lieka kermena masa)";
+      "Jusu masa ir: " + rezultats.toFixed(1) + " (Lieka kermena masa)";
   } else {
-    outputText.innerHTML = "Jusu masa ir: " + rezultats + " (Aptaukošanās)";
+    outputText.innerHTML =
+      "Jusu masa ir: " + rezultats.toFixed(1) + " (Aptaukošanās)";
   }
+
+//   newHistory.appendChild(newContent);
+//   const currentHistory = document.getElementById("Vesture");
+//   document.body.insertBefore(newHistory, currentHistory);
 }
